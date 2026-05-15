@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html>
+
 <head>
+
   <title>Mini Drive - Dashboard</title>
 
   <style>
+
     body {
-      font-family: Arial;
+      font-family: Arial, sans-serif;
       margin: 0;
       background: #f0f2f5;
     }
@@ -14,13 +17,16 @@
       background: #1a73e8;
       color: white;
       padding: 15px 30px;
+
       display: flex;
       justify-content: space-between;
       align-items: center;
+
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
     }
 
     .container {
-      max-width: 800px;
+      max-width: 900px;
       margin: 30px auto;
       padding: 0 20px;
     }
@@ -29,17 +35,28 @@
       background: white;
       border-radius: 10px;
       padding: 20px;
-      margin-bottom: 20px;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      margin-bottom: 25px;
+
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
     }
 
     .upload-btn {
+
       background: #1a73e8;
       color: white;
+
       padding: 10px 20px;
+
       border: none;
       border-radius: 5px;
+
       cursor: pointer;
+
+      transition: 0.3s;
+    }
+
+    .upload-btn:hover {
+      background: #1259b8;
     }
 
     table {
@@ -48,7 +65,7 @@
     }
 
     th, td {
-      padding: 12px;
+      padding: 14px;
       text-align: left;
       border-bottom: 1px solid #eee;
     }
@@ -57,61 +74,118 @@
       background: #f8f9fa;
     }
 
+    tr:hover {
+      background: #f9fbff;
+    }
+
     .delete {
       color: red;
       text-decoration: none;
+      font-weight: bold;
     }
 
     .download {
       color: green;
       text-decoration: none;
+      font-weight: bold;
+    }
+
+    .view {
+      color: #1a73e8;
+      text-decoration: none;
+      font-weight: bold;
     }
 
     .logout {
       color: white;
       text-decoration: none;
+      font-weight: bold;
     }
 
     .storage {
       color: #1a73e8;
       font-weight: bold;
+      font-size: 15px;
     }
+
+    .filename {
+      font-weight: bold;
+    }
+
+    .footer-note {
+      margin-top: 20px;
+      color: gray;
+      font-size: 14px;
+      text-align: center;
+    }
+
   </style>
+
 </head>
 
 <body>
 
   <div class="header">
+
     <h2>☁️ Mini Drive</h2>
 
     <span>
+
       👤 {{ user }}
-      &nbsp;&nbsp;
-      <a class="logout" href="/logout">Logout</a>
+
+      &nbsp;&nbsp;&nbsp;
+
+      <a class="logout" href="/logout">
+        Logout
+      </a>
+
     </span>
+
   </div>
 
   <div class="container">
 
-    <div class="card">
-      <h3>Upload File</h3>
+    <!-- Upload Card -->
 
-      <form method="POST" action="/upload" enctype="multipart/form-data">
-        <input type="file" name="file" required />
-        <button class="upload-btn" type="submit">
+    <div class="card">
+
+      <h3>📤 Upload File</h3>
+
+      <form method="POST"
+            action="/upload"
+            enctype="multipart/form-data">
+
+        <input type="file"
+               name="file"
+               required />
+
+        <button class="upload-btn"
+                type="submit">
+
           Upload
+
         </button>
+
       </form>
+
     </div>
+
+    <!-- Files Card -->
 
     <div class="card">
 
       <h3>
-        My Files
-        &nbsp;
+
+        📁 My Files
+
+        &nbsp;&nbsp;
+
         <span class="storage">
-          {{ (total / 1024)|round(1) }} KB used
+
+          {{ (total / 1024)|round(1) }} KB Used
+
         </span>
+
       </h3>
 
       {% if files %}
@@ -119,36 +193,68 @@
       <table>
 
         <tr>
+
           <th>Filename</th>
           <th>Size</th>
           <th>Uploaded</th>
-          <th>Action</th>
+          <th>Actions</th>
+
         </tr>
 
         {% for f in files %}
 
         <tr>
 
-          <td>{{ f.filename }}</td>
+          <td class="filename">
 
-          <td>
-            {{ (f.size|int / 1024)|round(1) }} KB
+            📄 {{ f.filename }}
+
           </td>
 
-          <td>{{ f.uploaded }}</td>
+          <td>
+
+            {{ (f.size|int / 1024)|round(1) }} KB
+
+          </td>
 
           <td>
 
-            <a class="download"
-               href="/download/{{ f.filename }}">
-               Download
+            {{ f.uploaded }}
+
+          </td>
+
+          <td>
+
+            <!-- VIEW -->
+
+            <a class="view"
+               href="/view/{{ f.filename }}"
+               target="_blank">
+
+              View
+
             </a>
 
             &nbsp; | &nbsp;
 
+            <!-- DOWNLOAD -->
+
+            <a class="download"
+               href="/download/{{ f.filename }}">
+
+              Download
+
+            </a>
+
+            &nbsp; | &nbsp;
+
+            <!-- DELETE -->
+
             <a class="delete"
                href="/delete/{{ f.filename }}">
-               Delete
+
+              Delete
+
             </a>
 
           </td>
@@ -167,7 +273,14 @@
 
     </div>
 
+    <div class="footer-note">
+
+      Mini Drive • Self Hosted Cloud Storage • Dockerized DevOps Project
+
+    </div>
+
   </div>
 
 </body>
+
 </html>
